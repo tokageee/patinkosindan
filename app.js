@@ -51,6 +51,12 @@
     });
     const max = Math.max(...Object.values(scores));
     const total = Object.values(scores).reduce((a, b) => a + b, 0);
+    // 隠し結果: 決まった答え方をしたとき
+    const isSecret =
+      TYPES.saikyo &&
+      SECRET_ANSWERS.length === QUESTIONS.length &&
+      picks.every((ai, qi) => QUESTIONS[qi].a[ai].t === SECRET_ANSWERS[qi]);
+    if (isSecret) return { top: "saikyo", scores };
     // 突出したタイプがなければ「???」
     if (TYPES.mystery && total > 0 && max / total < MYSTERY_THRESHOLD) {
       return { top: "mystery", scores };
