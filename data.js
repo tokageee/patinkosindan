@@ -72,6 +72,7 @@ const TYPES = {
     machines: [
       { name: "e 東京喰種", url: "https://p-town.dmm.com/machines/4782" },
       { name: "e Re:ゼロから始める異世界生活 鬼がかり2", url: "https://p-town.dmm.com/machines/5094" },
+      { name: "eリコリス・リコイル", url: "https://p-town.dmm.com/machines/4982" },
     ],
     good: "otaku",
     bad: "iyashi",
