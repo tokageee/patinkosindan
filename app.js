@@ -90,8 +90,18 @@
     $("rDesc").textContent = t.desc;
     $("rMachines").innerHTML = "";
     (t.machines.length ? t.machines : ["近日追加予定"]).forEach((m) => {
+      // 機種は "文字列" か { name, url }。url があれば機種ページへのリンクにする
       const li = document.createElement("li");
-      li.textContent = m;
+      if (typeof m === "object" && m.url) {
+        const a = document.createElement("a");
+        a.href = m.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = m.name;
+        li.appendChild(a);
+      } else {
+        li.textContent = typeof m === "object" ? m.name : m;
+      }
       $("rMachines").appendChild(li);
     });
     const compat = document.querySelector(".compat");
