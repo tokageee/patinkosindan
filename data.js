@@ -155,7 +155,7 @@ const QUESTIONS = [
     q: "500回転ハマりました。どうする？",
     a: [
       { t: "遊タイムまで追う", scores: { riron: 3 } },
-      { t: "ここからが本番", scores: { bakuretsu: 2, gamble: 2 } },
+      { t: "ここからが本番", scores: { gamble: 2, bakuretsu: 1 } },
       { t: "今日は帰る", scores: { kotsukotsu: 3 } },
       { t: "隣の台に移動", scores: { speed: 1, hane: 2 } },
     ],
@@ -163,7 +163,7 @@ const QUESTIONS = [
   {
     q: "理想の勝ち方は？",
     a: [
-      { t: "1万発オーバーの一撃", scores: { bakuretsu: 3 } },
+      { t: "負けが続いても、いつか万発出せればいい", scores: { bakuretsu: 3 } },
       { t: "少しずつプラスを積み重ねる", scores: { kotsukotsu: 3, riron: 1 } },
       { t: "短時間でサクッと勝つ", scores: { speed: 3 } },
       { t: "勝ち負けより楽しめたら勝ち", scores: { iyashi: 3, otaku: 1 } },
@@ -182,7 +182,7 @@ const QUESTIONS = [
   {
     q: "友達に「パチンコの魅力って？」と聞かれたら？",
     a: [
-      { t: "人生変わる一撃がある", scores: { bakuretsu: 3 } },
+      { t: "一撃で負けを全部取り返せるところ", scores: { bakuretsu: 2 } },
       { t: "ぼーっとできる時間", scores: { iyashi: 2, kotsukotsu: 1 } },
       { t: "あのスピード感", scores: { speed: 3 } },
       { t: "玉の動きが見てて面白い", scores: { hane: 3 } },
@@ -192,7 +192,8 @@ const QUESTIONS = [
   {
     q: "大当たりしました。最初に思うことは？",
     a: [
-      { t: "RUSH入るかな…", scores: { bakuretsu: 2, speed: 2 } },
+      { t: "よし、ここから万発コースだ", scores: { bakuretsu: 3 } },
+      { t: "早く右打ちさせてくれ", scores: { speed: 3 } },
       { t: "今日の収支いくらになる？", scores: { riron: 2, kotsukotsu: 2 } },
       { t: "今の演出、もう一回見たい", scores: { otaku: 3 } },
       { t: "やっぱり俺の直感は正しかった", scores: { gamble: 3 } },
