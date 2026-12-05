@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>あなたが打つべきパチンコ台診断</title>
+  <meta name="description" content="8つの質問であなたにぴったりのパチンコ台タイプがわかる診断">
+  <meta property="og:title" content="あなたが打つべきパチンコ台診断">
+  <meta property="og:description" content="8つの質問であなたにぴったりのパチンコ台タイプがわかる！">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <!-- スタート画面 -->
+    <section id="start" class="screen active">
+      <div class="badge">診断メーカー</div>
+      <h1>あなたが<br><span class="hl">打つべきパチンコ台</span><br>診断</h1>
+      <p class="lead">8つの質問に答えるだけ。<br>あなたの打ち方のタイプと、相性の良い台がわかります。</p>
+      <button id="startBtn" class="btn primary">診断スタート</button>
+      <p class="note">所要時間 約1分</p>
+    </section>
+
+    <!-- 質問画面 -->
+    <section id="quiz" class="screen">
+      <div class="progress"><div id="progressBar" class="progress-bar"></div></div>
+      <p id="qCount" class="q-count"></p>
+      <h2 id="qText" class="q-text"></h2>
+      <div id="answers" class="answers"></div>
+      <button id="backBtn" class="btn ghost small">← 前の質問に戻る</button>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="result" class="screen">
+      <p class="result-label">あなたは…</p>
+      <div id="card" class="card">
+        <div id="rEmoji" class="r-emoji"></div>
+        <h2 id="rName" class="r-name"></h2>
+        <p id="rCatch" class="r-catch"></p>
+        <div class="r-spec">おすすめ: <span id="rSpec"></span></div>
+      </div>
+      <p id="rDesc" class="r-desc"></p>
+
+      <h3>打つべき台</h3>
+      <ul id="rMachines" class="r-machines"></ul>
+
+      <div class="compat">
+        <div class="compat-item">
+          <span class="compat-label good">相性◎</span>
+          <span id="rGood"></span>
+        </div>
+        <div class="compat-item">
+          <span class="compat-label bad">相性×</span>
+          <span id="rBad"></span>
+        </div>
+      </div>
+
+      <h3>あなたのタイプ成分</h3>
+      <div id="rBreakdown" class="breakdown"></div>
+
+      <a id="shareBtn" class="btn x" target="_blank" rel="noopener">𝕏 で結果をシェア</a>
+      <button id="saveBtn" class="btn ghost">結果画像を保存</button>
+      <button id="retryBtn" class="btn ghost">もう一度診断する</button>
+    </section>
+
+    <footer class="footer">
+      <p>※この診断はエンタメです。機種例は参考であり、勝ちを保証するものではありません。</p>
+      <p>パチンコは18歳になってから。のめり込みに注意し、適度に楽しみましょう。</p>
+    </footer>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
