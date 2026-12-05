@@ -84,7 +84,8 @@
     document.documentElement.style.setProperty("--type-color", t.color);
     $("rEmoji").textContent = t.emoji;
     $("rName").textContent = t.name;
-    $("rCatch").textContent = t.catch;
+    $("rCatch").textContent = t.catch || "";
+    $("rCatch").style.display = t.catch ? "" : "none";
     $("rSpec").textContent = t.spec;
     $("rDesc").textContent = t.desc;
     $("rMachines").innerHTML = "";
@@ -102,7 +103,8 @@
 
     renderBreakdown(scores);
 
-    const text = `私が打つべきパチンコ台は…\n\n${t.emoji}【${t.name}】\n「${t.catch}」\nおすすめ: ${t.spec}\n\nあなたも診断してみて👇\n`;
+    const catchLine = t.catch ? `「${t.catch}」\n` : "";
+    const text = `私が打つべきパチンコ台は…\n\n${t.emoji}【${t.name}】\n${catchLine}おすすめ: ${t.spec}\n\nあなたも診断してみて👇\n`;
     const url = `${location.origin}${location.pathname}?r=${key}`;
     $("shareBtn").href =
       "https://twitter.com/intent/tweet?" +
@@ -160,7 +162,7 @@
     ctx.font = `bold 84px ${font}`;
     ctx.fillText(t.name, W / 2, 400);
     ctx.font = `bold 38px ${font}`;
-    ctx.fillText(`「${t.catch}」`, W / 2, 480);
+    if (t.catch) ctx.fillText(`「${t.catch}」`, W / 2, 480);
     ctx.font = `32px ${font}`;
     ctx.fillText(`おすすめ: ${t.spec}`, W / 2, 560);
     ctx.font = `24px ${font}`;

@@ -78,7 +78,7 @@ const TYPES = {
     emoji: "👑",
     color: "#ffc300",
     spec: "最強",
-    catch: "理由はいらない。最強の台を打つだけ。",
+    catch: "",
     desc: "もうこれ以外打つな",
     machines: ["eプリンセス・プリンシパル"],
     good: null,
