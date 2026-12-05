@@ -6,7 +6,11 @@
 
 ビルド不要の静的サイトです。`index.html` をブラウザで開けば動きます。
 
-公開は GitHub Pages がおすすめです（Settings → Pages → Branch: `main` / root）。
+**公開URL: https://tokageee.github.io/patinkosindan/**
+
+GitHub Pages（`main` ブランチ / root）で公開しています。main にマージすると数分で反映されます。
+
+今は検索エンジンに載らないよう `index.html` に `<meta name="robots" content="noindex">` を入れています。広く公開するときは消してください。
 
 ## ファイル構成
 
