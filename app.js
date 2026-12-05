@@ -1,6 +1,8 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const HASHTAG = "パチンコ台診断";
+  // 質問の配点・タイプ成分の対象になるタイプ（hidden のものを除く）
+  const SCORED = Object.keys(TYPES).filter((k) => !TYPES[k].hidden);
 
   let current = 0;
   let picks = []; // 各質問で選んだ選択肢のindex
@@ -42,13 +44,18 @@
   }
 
   function calc() {
-    const scores = Object.fromEntries(Object.keys(TYPES).map((k) => [k, 0]));
+    const scores = Object.fromEntries(SCORED.map((k) => [k, 0]));
     picks.forEach((ai, qi) => {
       const s = QUESTIONS[qi].a[ai].scores;
       for (const k in s) scores[k] += s[k];
     });
-    // 同点の場合はランダムで決める
     const max = Math.max(...Object.values(scores));
+    const total = Object.values(scores).reduce((a, b) => a + b, 0);
+    // 突出したタイプがなければ「???」
+    if (TYPES.mystery && total > 0 && max / total < MYSTERY_THRESHOLD) {
+      return { top: "mystery", scores };
+    }
+    // 同点の場合はランダムで決める
     const tops = Object.keys(scores).filter((k) => scores[k] === max);
     const top = tops[Math.floor(Math.random() * tops.length)];
     return { top, scores };
@@ -56,10 +63,10 @@
 
   // 成分グラフをURLで共有できるよう、スコアを短い文字列にする
   function encodeScores(scores) {
-    return Object.keys(TYPES).map((k) => Math.min(scores[k], 35).toString(36)).join("");
+    return SCORED.map((k) => Math.min(scores[k], 35).toString(36)).join("");
   }
   function decodeScores(str) {
-    const keys = Object.keys(TYPES);
+    const keys = SCORED;
     if (!str || str.length !== keys.length) return null;
     const out = {};
     keys.forEach((k, i) => (out[k] = parseInt(str[i], 36) || 0));
@@ -75,13 +82,17 @@
     $("rSpec").textContent = t.spec;
     $("rDesc").textContent = t.desc;
     $("rMachines").innerHTML = "";
-    t.machines.forEach((m) => {
+    (t.machines.length ? t.machines : ["近日追加予定"]).forEach((m) => {
       const li = document.createElement("li");
       li.textContent = m;
       $("rMachines").appendChild(li);
     });
-    $("rGood").textContent = `${TYPES[t.good].emoji} ${TYPES[t.good].name}`;
-    $("rBad").textContent = `${TYPES[t.bad].emoji} ${TYPES[t.bad].name}`;
+    const compat = document.querySelector(".compat");
+    compat.style.display = t.good && t.bad ? "" : "none";
+    if (t.good && t.bad) {
+      $("rGood").textContent = `${TYPES[t.good].emoji} ${TYPES[t.good].name}`;
+      $("rBad").textContent = `${TYPES[t.bad].emoji} ${TYPES[t.bad].name}`;
+    }
 
     renderBreakdown(scores);
 
@@ -104,7 +115,8 @@
     }
     box.previousElementSibling.style.display = "";
     const total = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
-    Object.keys(TYPES)
+    SCORED
+      .slice()
       .sort((a, b) => scores[b] - scores[a])
       .forEach((k) => {
         const pct = Math.round((scores[k] / total) * 100);
