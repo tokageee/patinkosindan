@@ -58,6 +58,20 @@ const TYPES = {
     good: "otaku",
     bad: "iyashi",
   },
+  // どのタイプにも当てはまらない人向けのレア結果。
+  // hidden: true のタイプは質問の配点・タイプ成分の対象外。
+  mystery: {
+    name: "???",
+    emoji: "❓",
+    color: "#6c757d",
+    spec: "通称クソ台",
+    catch: "診断不能。あなたを満たせる台は、普通の台じゃない。",
+    desc: "どのタイプにも当てはまらなかった、選ばれし打ち手。みんなが避ける台にこそ、あなただけの楽しみが眠っている。周りに笑われても、その台を愛せるのはあなたしかいない。",
+    machines: [],
+    good: null,
+    bad: null,
+    hidden: true,
+  },
   speed: {
     name: "スピード中毒者",
     emoji: "⚡",
@@ -103,6 +117,10 @@ const TYPES = {
     bad: "riron",
   },
 };
+
+// 1位のタイプの得点が全体のこの割合未満なら「???」（mystery）にする。
+// 大きくするほど「???」が出やすくなる。0 にすると出なくなる。
+const MYSTERY_THRESHOLD = 0.2;
 
 const QUESTIONS = [
   {
