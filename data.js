@@ -1,5 +1,6 @@
 // 診断データ
 // types: 結果タイプ。machines の機種例は自由に差し替えてください。
+//   機種は "文字列" か { name: "機種名", url: "機種ページのURL" }（URL があるとリンクになる）。
 // questions: 各選択肢の scores に、加点するタイプIDと点数を書く。
 
 const TYPES = {
@@ -10,7 +11,12 @@ const TYPES = {
     spec: "ハイミドル / ラッキートリガー機",
     catch: "当たりは「量」より「デカさ」。",
     desc: "小さい当たりには興味なし。狙うは一撃で全てをひっくり返す大連チャン。負けた日の記憶はすぐ消えるが、万発出した日のことは一生語れるタイプ。",
-    machines: ["e牙狼12 黄金騎士極限", "e東京喰種 超デカ一撃ver.", "eカケグルイ", "eデッドマウント・デスプレイ 魂神9000"],
+    machines: [
+      { name: "e牙狼12黄金騎士極限", url: "https://p-town.dmm.com/machines/4846" },
+      { name: "e 東京喰種 超デカ超一撃ver.", url: "https://p-town.dmm.com/machines/5024" },
+      { name: "eカケグルイ 7500ver", url: "https://p-town.dmm.com/machines/5004" },
+      { name: "eフィーバー デッドマウント・デスプレイ 魂神9000", url: "https://p-town.dmm.com/machines/5013" },
+    ],
     good: "speed",
     bad: "kotsukotsu",
   },
@@ -21,7 +27,11 @@ const TYPES = {
     spec: "安定志向の機種",
     catch: "勝ちより「負けない」を積み上げる。",
     desc: "予算と時間はきっちり管理。荒い波より安定感を重視し、少ない投資で長く遊ぶのが美学。財布と相談できる大人の打ち手。",
-    machines: ["P新世紀エヴァンゲリオン17 RED ver.", "eソードアート・オンライン 夜空", "e魔法少女まどか☆マギカ3 時間遡行 始まりの願い"],
+    machines: [
+      { name: "P 新世紀エヴァンゲリオン -319 RED-", url: "https://p-town.dmm.com/machines/5091" },
+      { name: "e ソードアート・オンライン アリシゼーション 夜空", url: "https://p-town.dmm.com/machines/5034" },
+      { name: "e 魔法少女まどか☆マギカ3 時間遡行〜始まりの願い〜", url: "https://p-town.dmm.com/machines/4966" },
+    ],
     good: "riron",
     bad: "bakuretsu",
   },
@@ -43,7 +53,12 @@ const TYPES = {
     spec: "アニメ・映画タイアップ機",
     catch: "当たらなくても、あの予告が見たい。",
     desc: "出玉よりも原作愛。激アツ演出の法則は全部頭に入っている。新台の演出動画は導入前にチェック済みのタイプ。",
-    machines: ["eエイティシックス", "e妖怪ウォッチ", "eソードアート・オンライン 閃光の軌跡", "eブルーロック RIGHT ver."],
+    machines: [
+      { name: "e86-エイティシックス-", url: "https://p-town.dmm.com/machines/4985" },
+      { name: "eフィーバー妖怪ウォッチ", url: "https://p-town.dmm.com/machines/5081" },
+      { name: "e ソードアート・オンライン 閃光の軌跡", url: "https://p-town.dmm.com/machines/4687" },
+      { name: "Pフィーバーブルーロック Light ver.", url: "https://p-town.dmm.com/machines/5036" },
+    ],
     good: "bakuretsu",
     bad: "riron",
   },
@@ -54,7 +69,10 @@ const TYPES = {
     spec: "話題の人気機種",
     catch: "みんなが打ってる台が、いちばん楽しい。",
     desc: "SNSで話題になった台は一度は触っておきたい。稼働の多い島に自然と吸い寄せられ、打った感想をすぐ誰かと共有したくなる、ホールのトレンドセッタータイプ。",
-    machines: ["e東京喰種", "eReゼロから始まる異世界生活 鬼がかり2"],
+    machines: [
+      { name: "e 東京喰種", url: "https://p-town.dmm.com/machines/4782" },
+      { name: "e Re:ゼロから始める異世界生活 鬼がかり2", url: "https://p-town.dmm.com/machines/5094" },
+    ],
     good: "otaku",
     bad: "iyashi",
   },
@@ -80,7 +98,9 @@ const TYPES = {
     spec: "最強",
     catch: "",
     desc: "もうこれ以外打つな",
-    machines: ["eプリンセス・プリンシパル"],
+    machines: [
+      { name: "eプリンセス・プリンシパル", url: "https://p-town.dmm.com/machines/5106" },
+    ],
     good: null,
     bad: null,
     hidden: true,

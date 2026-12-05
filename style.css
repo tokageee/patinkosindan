@@ -140,6 +140,14 @@ h3 {
   margin: 28px 0 12px;
 }
 .r-machines { padding-left: 20px; line-height: 2; margin: 0; }
+.r-machines a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+.r-machines a::after { content: " ↗"; color: var(--accent); font-size: .85em; }
+.r-machines a:active { opacity: .7; }
 .compat { display: grid; gap: 8px; margin-top: 24px; }
 .compat-item { background: var(--panel); padding: 12px 14px; border-radius: 12px; }
 .compat-label {
