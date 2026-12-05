@@ -112,7 +112,11 @@ const TYPES = {
     spec: "高速消化ST / 1種2種混合機",
     catch: "右打ち中のスピード感が生きがい。",
     desc: "待つのが苦手。当たったら一瞬で出玉が増えていくあの感覚にハマっている。RUSH中の高速消化にこそ価値があると信じるタイプ。",
-    machines: ["高速消化ST機", "1種2種混合機", "大当たり時間短めのRUSH機"],
+    machines: [
+      { name: "e 北斗の拳11 暴凶星", url: "https://p-town.dmm.com/machines/4897" },
+      { name: "eフィーバーもののがたり", url: "https://p-town.dmm.com/machines/4876" },
+      { name: "eフィーバー炎炎ノ消防隊2 紅丸ver.", url: "https://p-town.dmm.com/machines/4811" },
+    ],
     good: "bakuretsu",
     bad: "iyashi",
   },
