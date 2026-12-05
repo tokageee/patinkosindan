@@ -1,0 +1,165 @@
+:root {
+  --bg: #0f0f1a;
+  --panel: #1b1b2e;
+  --text: #f5f5fa;
+  --muted: #a0a0b8;
+  --accent: #ffd60a;
+  --accent2: #ff006e;
+  --type-color: #ffd60a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  background: radial-gradient(circle at top, #2a1a4a 0%, var(--bg) 60%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 20px 24px;
+}
+
+.screen { display: none; animation: fade .35s ease; }
+.screen.active { display: block; }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* スタート */
+#start { text-align: center; padding-top: 40px; }
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: .1em;
+}
+h1 { font-size: 32px; line-height: 1.4; margin: 20px 0; }
+.hl {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 38px;
+}
+.lead { color: var(--muted); line-height: 1.8; }
+.note { color: var(--muted); font-size: 12px; }
+
+/* ボタン */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  font-family: inherit;
+  transition: transform .1s ease, opacity .2s;
+}
+.btn:active { transform: scale(.97); }
+.btn.primary {
+  background: linear-gradient(90deg, var(--accent), #ffb703);
+  color: #1a1a1a;
+  margin-top: 32px;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #3a3a55;
+}
+.btn.small { padding: 10px; font-size: 13px; margin-top: 24px; }
+.btn.x { background: #000; color: #fff; border: 1px solid #444; margin-top: 32px; }
+
+/* 質問 */
+.progress { height: 6px; background: #2c2c45; border-radius: 3px; overflow: hidden; }
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width .3s ease;
+}
+.q-count { color: var(--accent); font-weight: bold; margin: 24px 0 8px; }
+.q-text { font-size: 22px; line-height: 1.5; margin: 0 0 24px; min-height: 66px; }
+.answers { display: flex; flex-direction: column; gap: 12px; }
+.answer {
+  padding: 16px 18px;
+  background: var(--panel);
+  border: 1px solid #33334d;
+  border-radius: 14px;
+  color: var(--text);
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color .15s, background .15s;
+}
+.answer:hover { border-color: var(--accent); background: #24243b; }
+
+/* 結果 */
+.result-label { text-align: center; color: var(--muted); margin: 0 0 8px; }
+.card {
+  text-align: center;
+  padding: 28px 20px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, var(--type-color), #1b1b2e 85%);
+  box-shadow: 0 10px 40px -10px var(--type-color);
+}
+.r-emoji { font-size: 64px; }
+.r-name { font-size: 28px; margin: 8px 0; }
+.r-catch { font-weight: bold; margin: 8px 0 16px; }
+.r-spec {
+  display: inline-block;
+  background: rgba(0,0,0,.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.r-desc { line-height: 1.9; margin: 24px 0; }
+h3 {
+  font-size: 15px;
+  color: var(--accent);
+  border-left: 4px solid var(--accent);
+  padding-left: 10px;
+  margin: 28px 0 12px;
+}
+.r-machines { padding-left: 20px; line-height: 2; margin: 0; }
+.compat { display: grid; gap: 8px; margin-top: 24px; }
+.compat-item { background: var(--panel); padding: 12px 14px; border-radius: 12px; }
+.compat-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-right: 8px;
+}
+.compat-label.good { background: #06d6a0; color: #000; }
+.compat-label.bad { background: #ef476f; color: #fff; }
+
+.breakdown { display: flex; flex-direction: column; gap: 6px; }
+.bd-row { display: grid; grid-template-columns: 140px 1fr 40px; align-items: center; gap: 8px; font-size: 13px; }
+.bd-bar { height: 8px; background: #2c2c45; border-radius: 4px; overflow: hidden; }
+.bd-fill { height: 100%; border-radius: 4px; }
+.bd-pct { text-align: right; color: var(--muted); }
+
+.footer {
+  margin-top: 48px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.7;
+}
